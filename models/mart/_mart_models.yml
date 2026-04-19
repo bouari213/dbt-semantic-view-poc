@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Table de faits des commandes — grain = 1 ligne par commande"
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'cancelled', 'pending']
+      - name: order_gross_amount
+        description: "Montant brut HT de la commande"
+      - name: order_total_margin
+        description: "Marge totale de la commande"
+      - name: order_quantity
+        description: "Quantité commandée"
+      - name: order_unit_price
+        description: "Prix unitaire"
+      - name: order_total_cost
+        description: "Coût total de la commande"
+      - name: order_margin_pct
+        description: "Pourcentage de marge"
+      - name: is_completed
+        description: "Booléen — true si la commande est completed"
+
+  - name: dim_customers
+    description: "Dimension clients enrichie avec les métriques d'activité"
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client"
+        tests:
+          - unique
+          - not_null
+      - name: full_name
+        description: "Nom complet du client"
+      - name: cust_segment
+        description: "Segment du client"
+      - name: cust_country
+        description: "Pays du client"
+      - name: cust_city
+        description: "Ville du client"
+      - name: cust_nb_orders
+        description: "Nombre total de commandes passées"
+      - name: cust_total_revenue
+        description: "Revenu total généré par le client"
+      - name: cust_completed_revenue
+        description: "Revenu sur commandes completed uniquement"
+      - name: cust_first_order_date
+        description: "Date de la première commande"
+      - name: cust_last_order_date
+        description: "Date de la dernière commande"
+      - name: cust_days_since_last_order
+        description: "Nombre de jours depuis la dernière commande"

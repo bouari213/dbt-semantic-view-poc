@@ -1,0 +1,5 @@
+product_id,product_name,category,unit_price,cost_price
+1,Running Shoes,Footwear,150.00,60.00
+2,Laptop Pro 15,Electronics,899.00,500.00
+3,Yoga Mat,Sports,45.00,15.00
+4,Water Bottle,Accessories,25.00,8.00

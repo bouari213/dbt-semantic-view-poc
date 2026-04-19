@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: sv_orders_analytics
+    description: >
+      Semantic View Orders Analytics — analyse des ventes croisant commandes et clients.
+      Utilisez cette vue pour analyser le chiffre affaires, la marge, les quantites
+      et le panier moyen par categorie, segment, pays ou client.
+      Construite sur fct_orders et dim_customers via le package dbt_semantic_view
+      de Snowflake Labs.
+    config:
+      materialized: semantic_view
+    columns:
+      # ── DIMENSIONS orders ──────────────────────────────────────────
+      - name: order_date
+        description: "Date a laquelle la commande a ete passee"
+      - name: order_year
+        description: "Annee de la commande"
+      - name: status
+        description: "Statut de la commande : completed, cancelled ou pending"
+      - name: product_category
+        description: "Categorie du produit commande : Footwear, Electronics, Sports, Accessories"
+      - name: customer_segment
+        description: "Segment du client au moment de la commande : premium ou standard"
+      - name: customer_country
+        description: "Pays du client au moment de la commande"
+      # ── DIMENSIONS customers ───────────────────────────────────────
+      - name: full_name
+        description: "Nom complet du client (prenom + nom)"
+      - name: cust_city
+        description: "Ville de residence du client"
+      - name: cust_segment
+        description: "Segment de fidelite du client : premium ou standard"
+      - name: cust_country
+        description: "Pays de residence du client"
+      - name: cust_signup_date
+        description: "Date a laquelle le client a cree son compte"
+      # ── METRICS ───────────────────────────────────────────────────
+      - name: sv_total_revenue
+        description: "Chiffre affaires total — somme des montants bruts de toutes les commandes"
+      - name: sv_total_margin
+        description: "Marge totale — difference entre le chiffre affaires et le cout total"
+      - name: sv_total_quantity
+        description: "Quantite totale d articles vendus sur toutes les commandes"
+      - name: sv_avg_order_value
+        description: "Valeur moyenne d une commande — indicateur cle de performance commerciale"

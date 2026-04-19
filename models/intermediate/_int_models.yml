@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: "Commandes enrichies avec les informations clients et produits"
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+      - name: gross_amount
+        description: "Montant brut de la commande (quantity * unit_price)"
+      - name: total_margin
+        description: "Marge totale de la commande (gross_amount - total_cost)"

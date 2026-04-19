@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    database: DEV_SEMANTIC_VIEWS_POC_DB
+    schema: dev_raw
+    tables:
+      - name: raw_orders
+      - name: raw_customers
+      - name: raw_products

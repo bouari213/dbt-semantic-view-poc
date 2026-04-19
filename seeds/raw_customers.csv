@@ -1,0 +1,6 @@
+customer_id,first_name,last_name,email,country,city,signup_date,segment
+1,Alice,Martin,alice.martin@email.com,France,Paris,2023-06-01,premium
+2,Bob,Dupont,bob.dupont@email.com,France,Lyon,2023-07-15,standard
+3,Clara,Bernard,clara.bernard@email.com,Belgium,Brussels,2023-08-20,premium
+4,David,Leroy,david.leroy@email.com,France,Marseille,2023-09-10,standard
+5,Eva,Moreau,eva.moreau@email.com,Switzerland,Geneva,2023-10-05,premium
